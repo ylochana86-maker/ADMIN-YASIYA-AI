@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YASIYA AI - Real AI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#f5f5f7;height:100vh;display:flex;flex-direction:column}
+header{background:#111;color:white;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.face{width:52px;height:52px;background:linear-gradient(135deg,#ff2e63,#ff8a00);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;border:2px solid white}
+.eyes{display:flex;gap:10px}.eye{width:9px;height:12px;background:white;border-radius:50%;animation:blink 3s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.mouth{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:16px;height:7px;background:white;border-radius:0 0 10px 10px}
+header h1{font-size:20px} header h1 span{color:#ff2e63} header p{font-size:11px;color:#00ff88}
+.social{display:flex;justify-content:center;gap:8px;padding:12px;background:white}
+.social a{text-decoration:none;padding:9px 14px;border-radius:50px;font-size:12px;font-weight:bold}
+.yt{background:#ff0000;color:white}.tt{background:#111;color:white}.wa{background:#25D366;color:white}
+#chat{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:90%;padding:13px 16px;border-radius:20px;line-height:1.6;font-size:15px}
+.ai{background:white;align-self:flex-start;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.me{background:#111;align-self:flex-end;color:white}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px;background:white}
+.chips button{background:#f1f1f1;border:1px solid #eee;padding:9px 14px;border-radius:50px;white-space:nowrap}
+.box{display:flex;gap:8px;padding:12px;background:white}
+input{flex:1;padding:14px 16px;border-radius:50px;border:1px solid #ddd;background:#f9f9f9;outline:none}
+.send{width:50px;height:50px;border-radius:50%;border:none;background:#ff2e63;color:white;font-size:20px}
+a{color:#ff2e63;font-weight:bold}
+</style>
+</head>
+<body>
+<header><div class="face"><div class="eyes"><div class="eye"></div><div class="eye"></div></div><div class="mouth"></div></div>
+<div><h1>YASIYA <span>AI</span> ✨</h1><p>● Online • Real AI</p></div></header>
+<div class="social">
+<a class="yt" href="https://youtube.com/@adminyasiya?si=XVoUzX4pQLeZ1gvW" target="_blank">▶️ YouTube</a>
+<a class="tt" href="https://vm.tiktok.com/ZS9aAUKrX41ed-CHDLh/" target="_blank">🎵 TikTok</a>
+<a class="wa" href="https://wa.me/94743426374" target="_blank">💬 0743426374</a>
+</div>
+<div id="chat"><div class="msg ai">Ayyo machan! Mama <b>REAL YASIYA AI</b> 🔥<br>Dan mama aththa uththara denawa!</div></div>
+<div class="chips"><button onclick="ask('Ganan kiyada?')">💰 Ganan</button><button onclick="ask('YT link eka denna')">▶️ YouTube</button><button onclick="ask('Sri Lankawe capital eka mokakda?')">🇱🇰 Capital Eka?</button></div>
+<div class="box"><input id="inp" placeholder="Aththa deyak ahapan..." onkeypress="if(event.key==='Enter')send()"><button class="send" onclick="send()">➤</button></div>
+<script>
+// ⭐ UBE KEY EKA MEKATA DAPAN - KALIN DAPU EKA MAI
+const API_KEY = "AQ.Ab8RN6I3z7ioZQnzB8S1e7pPq7lRLYZ0GWbVR8An8a2PWOrDNg";
+const YT_LINK="https://youtube.com/@adminyasiya?si=XVoUzX4pQLeZ1gvW";
+const TIKTOK_LINK="https://vm.tiktok.com/ZS9aAUKrX41ed-CHDLh/";
+function ask(t){document.getElementById('inp').value=t;send();}
+async function send(){
+  let inp=document.getElementById('inp'); let txt=inp.value.trim(); if(!txt) return;
+  add(txt,'me'); inp.value='';
+  let s=txt.toLowerCase();
+  if(s.includes('ganan')||s.includes('price')){ addAI("💰 <b>PRICE LIST</b><br>🎮 Normal - Rs.2500 idan<br>👑 VIP - Rs.8500 idan<br>💎 Collection - Rs.15000 idan<br>WhatsApp: <b>0743426374</b>"); return; }
+  if(s.includes('yt')||s.includes('youtube')){ addAI("▶️ YT: <a href='"+YT_LINK+"'>Click Karanna</a>"); return; }
+  if(s.includes('tiktok')){ addAI("🎵 TikTok: <a href='"+TIKTOK_LINK+"'>Click Karanna</a>"); return; }
+  if(s.includes('whatsapp')||s.includes('number')){ addAI("💬 WhatsApp: <b>0743426374</b>"); return; }
+  let tip=document.createElement('div'); tip.className='msg ai'; tip.id='typing'; tip.innerHTML='🤖 Typing...'; document.getElementById('chat').appendChild(tip);
+  try{
+    // ✅ ALUTH MODEL - gemini-3.8-flash
+    let res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key="+API_KEY,{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:"You are YASIYA AI, friendly Sri Lankan AI who speaks Sinhala mixed with English like 'machan'. Answer in Sinhala mixed English, short and friendly. Question: "+txt}]}]})
+    });
+    let data=await res.json();
+    document.getElementById('typing').remove();
+    if(data.error){ addAI("❌ Error: "+data.error.message); return; }
+    let ans=data.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry machan.";
+    addAI(ans.replace(/\n/g,'<br>'));
+  }catch(e){ document.getElementById('typing').remove(); addAI("Internet eka check karapan machan."); }
+}
+function add(t,c){ let d=document.createElement('div'); d.className='msg '+c; d.textContent=t; document.getElementById('chat').appendChild(d); document.getElementById('chat').scrollTop=99999; }
+function addAI(t){ let d=document.createElement('div'); d.className='msg ai'; d.innerHTML=t; document.getElementById('chat').appendChild(d); document.getElementById('chat').scrollTop=99999; }
+</script>
+</body>
+</html>
